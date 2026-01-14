@@ -1,0 +1,25 @@
+:global(*) {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+}
+
+.header {
+    background-color: #2f53c1;
+    color: #ffffff;
+    padding: 50px;
+}
+
+.headerHeading {
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.headerContent {
+    font-size: 18px;
+    line-height: 1.5;
+}

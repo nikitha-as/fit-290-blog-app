@@ -1,0 +1,44 @@
+.header {
+  width: 100%;
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar {
+  padding: 10px 50px;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.navList {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #05080c;
+}
+
+.navItem a:hover {
+  color: #284974;
+}
+
+@media screen and (max-width: 500px) {
+  .navbar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .navList {
+    display: flex;
+    flex-direction: column;
+  }
+}
