@@ -3,8 +3,12 @@ import {
   BlocksRenderer,
   type BlocksContent,
 } from "@strapi/blocks-react-renderer";
-import type { ElementType } from "react";
+import { type ElementType } from "react";
 import styles from "./RichTextBlock.module.css";
+import { ImageBlock } from "../ImageBlock";
+import CodeBlock from "../CodeBlock";
+import QuoteBlock from "../QuoteBlock";
+import { notFound } from "next/navigation";
 
 export interface RichTextBlock {
   __component: "blog-details.rich-text";
@@ -13,9 +17,7 @@ export interface RichTextBlock {
 }
 
 export const RichTextBlock = ({ block }: { block: RichTextBlock }) => {
-  // console.log("rich-text", block);
-
-  if (!block.content) return <div>No content here!</div>;
+  if (!block.content) return notFound();
 
   return (
     <BlocksRenderer
@@ -23,31 +25,45 @@ export const RichTextBlock = ({ block }: { block: RichTextBlock }) => {
       blocks={{
         heading: ({ children, level }) => {
           const Tag: ElementType = `h${level}`;
-          return <Tag className={styles.heading}>{children}</Tag>;
-        },
-        paragraph: ({ children }) => {
-          return <p className="">{children}</p>;
-        },
-        code: ({ children }) => {
+          const headingId = (children as any)?.[0]?.props?.text || "";
+
           return (
-            <pre>
-              <code className="">{children}</code>
-            </pre>
+            <Tag
+              className={`${styles.heading} ${
+                level === 2 ? styles.mainHeading : styles.heading
+              }`}
+              id={headingId}
+            >
+              {children}
+            </Tag>
           );
         },
+        paragraph: ({ children }) => {
+          return <p className={styles.paragraph}>{children}</p>;
+        },
+        code: ({ children }) => {
+          return <CodeBlock code={children as string} />;
+        },
         image: ({ image }) => {
-          return <img width="120" src={image.url} alt="img" />;
+          return <ImageBlock image={image} />;
         },
         list: ({ children, format }) => {
           const Tag: ElementType = format === "ordered" ? "ol" : "ul";
-          return <Tag>{children}</Tag>;
+          return <Tag className={styles.listcontainer}>{children}</Tag>;
+        },
+        quote: ({ children }) => {
+          return <QuoteBlock quote={children as string} />;
         },
       }}
-      // modifiers={{
-      //   bold: ({ children }) => <strong>{children}</strong>,
-      //   italic: ({ children }) => <span className="italic">{children}</span>,
-      //   underline: ({ children }) => <span className="underline">{children}</span>,
-      // }}
+      modifiers={{
+        bold: ({ children }) => <span className={styles.bold}>{children}</span>,
+        italic: ({ children }) => (
+          <span className={styles.italic}>{children}</span>
+        ),
+        underline: ({ children }) => (
+          <span className={styles.underline}>{children}</span>
+        ),
+      }}
     />
   );
 };

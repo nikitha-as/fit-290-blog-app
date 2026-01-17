@@ -1,0 +1,48 @@
+.paragraph,
+.listcontainer {
+  color: #383838;
+  line-height: 1.5;
+}
+
+.paragraph a {
+  text-decoration: none;
+  color: #58a5f8;
+}
+
+.mainHeading {
+  font-size: 28px;
+}
+
+.heading {
+  margin: 0;
+}
+
+.listcontainer {
+  padding: 20px;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 768px) {
+  .mainHeading {
+    font-size: 22px;
+  }
+
+  .paragraph {
+    font-size: 14px;
+  }
+
+  .listcontainer {
+    font-size: 14px;
+  }
+}

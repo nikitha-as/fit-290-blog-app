@@ -1,0 +1,12 @@
+.videoContainer {
+  margin: 40px 0;
+  width: 100%;
+}
+
+.video {
+  border: 8px solid #365bbd;
+  border-radius: 15px;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+}

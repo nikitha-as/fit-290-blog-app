@@ -1,3 +1,5 @@
+import styles from "./VideoBlock.module.css";
+
 interface StrapiVideo {
   url: string;
   width?: number;
@@ -12,15 +14,15 @@ export interface VideoBlock {
 }
 
 export const VideoBlock = ({ block }: { block: VideoBlock }) => {
-  // console.log("video block: ", block);
   let { url } = block.video[0];
   const videoUrl = process.env.NEXT_PUBLIC_API_URL + url;
-  // console.log("video url: ", videoUrl);
 
   return (
-    <video width="640" height="360" controls loop muted>
-      <source src={videoUrl} type="video/mp4" />
-      Your browser does not support the video tag.
-    </video>
+    <div className={styles.videoContainer}>
+      <video className={styles.video} controls loop muted>
+        <source src={videoUrl} type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
   );
 };

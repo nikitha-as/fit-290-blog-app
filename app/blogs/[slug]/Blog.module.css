@@ -1,0 +1,273 @@
+.container {
+  margin: 0 auto;
+}
+
+.headerContainer {
+  background-color: #d6def4;
+  width: 100%;
+  height: 89px;
+}
+
+.blogContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.breadCrumbs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #616eb4;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 30px 0;
+}
+
+.breadCrumbsBlogLink {
+  text-decoration: none;
+  color: #616eb4;
+}
+
+.breadCrumbsBlogLink:hover {
+  color: #394279;
+}
+
+.bannerImageContainer {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+}
+
+.bannerImage {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  display: block;
+}
+
+.blogDetailsContainer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 10px;
+  max-width: 1181px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.blogDetailsContainer > * {
+  min-width: 0;
+}
+
+.blogContentContainer {
+  max-width: 758px;
+  width: 100%;
+}
+
+.blogNavigationContainer {
+  width: 100%;
+}
+
+.blogHeaderContainer {
+  color: #2b2b2b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 50px;
+}
+
+.authorDetailsContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.authorDetailsImgContainer {
+  background-color: #9a9999;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.authorDetailsImg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.authorDetailsName {
+  font-weight: bold;
+  color: #737373;
+  border-right: 1.5px solid #cfcece;
+  padding-right: 10px;
+}
+
+.timeToRead {
+  color: #9a9999;
+  border-right: 1.5px solid #cfcece;
+  padding-right: 10px;
+}
+
+.publishedAt {
+  color: #9a9999;
+}
+
+.title {
+  margin: 30px 0;
+  font-size: 40px;
+  font-weight: 600;
+  color: #0b277f;
+}
+
+.authorContainer {
+  border-top: 1px solid #b9b6b6;
+  margin: 50px 0;
+  padding-top: 30px;
+}
+
+.authorHeading {
+  font-size: 28px;
+  font-weight: bold;
+  color: #0b277f;
+}
+
+.authorContentContainer {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.authorImageContainer {
+  background-color: #bcbbbb;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+}
+
+.authorImage {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.authorContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.authorName {
+  font-size: 24px;
+  font-weight: bold;
+  color: #0b2475;
+}
+
+.authorBio {
+  color: #212121;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.socialIcons {
+  display: none;
+}
+
+.blogTOCContainer {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .blogNavigationContainer {
+    display: none;
+  }
+
+  .blogTOCContainer {
+    background-color: #0b277f;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 250px;
+    right: 10px;
+  }
+
+  .blogDetailsContainer {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .blogHeaderContainer {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .blogContentContainer {
+    width: 100%;
+  }
+
+  .headerContainer {
+    width: 100%;
+  }
+
+  .bannerImageContainer {
+    width: 100%;
+  }
+
+  .breadCrumbs {
+    padding: 0 20px;
+  }
+
+  .bannerImage {
+    border-radius: 0px;
+  }
+
+  .authorContentContainer {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 22px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #c3c2c2;
+  }
+
+  .authorHeading {
+    font-size: 22px;
+  }
+
+  .authorName {
+    font-size: 18px;
+  }
+
+  .socialIcons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .blogContainer {
+    padding: 20px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .blogContainer {
+    padding: 10px;
+  }
+}

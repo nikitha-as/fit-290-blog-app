@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./Footer.module.css";
+import { IoCall } from "react-icons/io5";
 
 const Footer = () => {
   return (
@@ -7,16 +8,19 @@ const Footer = () => {
       <div className={styles.container}>
         <div className={styles.top}>
           <div className={styles.logoSection}>
-            <Image src="/images/logo.svg" alt="logo" width={120} height={120} />
-            <Image src="/images/iso-img.svg" alt="iso" width={90} height={90} />
+            <Image src="/images/logo.svg" alt="logo" width={120} height={40} />
+            <Image src="/images/iso-img.svg" alt="iso" width={70} height={70} />
           </div>
           <div className={styles.addressSection}>
             <div>
               <h3>Headquarters</h3>
-              <p>
-                3500 S DuPont Hwy, Dover, Kent 19901, Delaware, USA +1 (650)
-                305-6238
-              </p>
+              <div>
+                <p>3500 S DuPont Hwy, Dover, Kent </p>
+                <p>19901, Delaware, USA</p>
+                <p>
+                  <IoCall /> <span>+1 (650) 305-6238</span>
+                </p>
+              </div>
             </div>
             <div>
               <h3>Delivery Centre</h3>
@@ -24,7 +28,7 @@ const Footer = () => {
                 #620, 3rd Floor, Dr Rajkumar Rd, 2nd Block, 1st Main,
                 Rajajinagar, Bengaluru, Karnataka 560010
                 <br />
-                080-41330449 / +91-9353139419
+                <IoCall /> <span>080-41330449 / +91-9353139419</span>
               </p>
             </div>
           </div>

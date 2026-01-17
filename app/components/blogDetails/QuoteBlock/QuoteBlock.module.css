@@ -1,0 +1,44 @@
+.container {
+  background-color: #f8f9fe;
+  border: 1px solid #d6dbf4;
+  border-radius: 5px;
+  margin: 50px 0;
+  position: relative;
+}
+
+.quotationMarkContainer {
+  position: absolute;
+  top: -20px;
+  left: -15px;
+  width: 50px;
+}
+
+.quotationMark {
+  width: 100%;
+}
+
+.quoteContainer {
+  padding: 40px;
+}
+
+.quote {
+  color: #0d2678;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+@media screen and (max-width: 768px) {
+  .quote {
+    font-size: 15px;
+  }
+
+  .quotationMarkContainer {
+    top: -20px;
+    left: 7px;
+    width: 32px;
+  }
+
+  .quoteContainer {
+    padding: 20px;
+  }
+}

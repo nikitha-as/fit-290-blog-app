@@ -41,7 +41,8 @@
 .addressSection p {
   color: #5d6c90;
   line-height: 1.5;
-  width: 400px;
+  max-width: 400px;
+  width: 100%;
 }
 
 .rightSection {
@@ -84,13 +85,16 @@
 
 .subscribeBox {
   display: flex;
+  max-width: 100%;
 }
 
 .subscribeBox input {
+  min-width: 0;
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   border-top-left-radius: 50px;
   border-bottom-left-radius: 50px;
+  border: 1px solid #7e7f81;
 }
 
 .subscribeBox button {
@@ -105,17 +109,46 @@
 
 .bottom {
   text-align: center;
-  color: #4C5F8D;
+  color: #4c5f8d;
   font-size: 13px;
   padding: 30px 0 15px;
 }
 
-@media (max-width: 900px) {
+@media screen and (max-width: 1030px) {
   .top {
     grid-template-columns: 1fr;
+    place-items: center;
   }
 
   .socialWrapper {
     flex-direction: column;
+    align-items: center;
+  }
+
+  .addressSection {
+    text-align: center;
+  }
+
+  .subscribeBox {
+    justify-content: center;
+  }
+
+  .rightSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media screen and (min-width: 300px) and (max-width: 1030px) {
+  .subscribeBox input {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1031px) {
+  .subscribeBox input {
+    width: 100%;
   }
 }

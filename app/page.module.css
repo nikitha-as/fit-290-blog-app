@@ -1,25 +1,46 @@
-:global(*) {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
-    font-family: "Roboto", sans-serif;
+  font-family: "Roboto", sans-serif;
 }
 
 .header {
-    background-color: #2f53c1;
-    color: #ffffff;
-    padding: 50px;
+  background-color: #2f53c1;
+  color: #ffffff;
+  padding: 100px 20px 20px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.blogHeaderContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  letter-spacing: 0.8px;
 }
 
 .headerHeading {
-    font-size: 34px;
-    margin-bottom: 20px;
+  font-size: 34px;
+  margin-bottom: 20px;
+  text-align: left;
 }
 
 .headerContent {
-    font-size: 18px;
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 1200px;
+}
+
+@media screen and (max-width: 768px) {
+  .headerHeading {
+    font-size: 24px;
+  }
+
+  .headerContent {
+    font-size: 16px;
     line-height: 1.5;
+    max-width: 1200px;
+  }
+
+  .blogHeaderContent {
+    padding: 20px 10px;
+  }
 }

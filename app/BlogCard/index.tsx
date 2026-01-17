@@ -1,36 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./BlogCard.module.css";
+import { formatDate } from "@/app/utils/helpers";
+import { BlogProps } from "../utils/types";
 
-export interface BlogProps {
-  id: number;
-  documentId: string;
-  title: string;
-  timeToRead: string;
-  slug: string;
-  createdAt: string;
-  updatedAt: string;
-  publishedAt: string;
-  author: {
-    id: number;
-    name: string;
-  };
-  image: {
-    id: number;
-    documentId: string;
-    alternativeText: string;
-    name: string;
-    url: string;
-  };
-}
+const BlogCard = ({
+  title,
+  image,
+  slug,
+  author,
+  timeToRead,
+  publishedAt,
+}: BlogProps) => {
+  const imageUrl = `${process.env.NEXT_PUBLIC_API_URL}${image?.url}`;
 
-const BlogCard = ({ title, image, slug, author }: Readonly<BlogProps>) => {
-  const imageUrl = `${
-    process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:1337"
-  }${image?.url}`;
+  const authorImageUrl = author?.avatar?.url
+    ? `${process.env.NEXT_PUBLIC_API_URL}${author?.avatar?.url}`
+    : null;
 
   const isLocal = imageUrl.includes("localhost");
-  // console.log("imageUrl: ", imageUrl);
 
   return (
     <Link href={`/blogs/${slug}`} className={styles.cardLink}>
@@ -51,11 +39,19 @@ const BlogCard = ({ title, image, slug, author }: Readonly<BlogProps>) => {
           />
         )}
       </div>
-      <div>
-        <div>
-          {/* <img src="" alt="author" /> */}
-          <div>{author?.name}</div>
+      <div className={styles.blogCardContainer}>
+        <div className={styles.authorContainer}>
+          <div className={styles.authorImgContainer}>
+            <img
+              src={authorImageUrl ?? "/images/author-avatar.png"}
+              alt="author"
+              className={styles.authorImg}
+            />
+          </div>
+          <div className={styles.authorName}>{author?.name ?? "Author"}</div>
         </div>
+        <div className={styles.timeToRead}>{timeToRead}</div>
+        <div className={styles.publishedAt}>{formatDate(publishedAt)}</div>
       </div>
       <div className={styles.content}>
         <h3 className={styles.title}>{title}</h3>
