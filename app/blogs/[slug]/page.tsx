@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 import { BlogType, HeadingProps } from "@/app/utils/types";
 
 const getBlog = async (slug: string) => {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:1337";
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL;
   const path = "/api/blogs";
   const url = new URL(path, baseUrl);
   url.search = qs.stringify({
