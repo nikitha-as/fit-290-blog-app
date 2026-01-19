@@ -15,7 +15,7 @@ export interface VideoBlock {
 
 export const VideoBlock = ({ block }: { block: VideoBlock }) => {
   let { url } = block.video[0];
-  const videoUrl = process.env.NEXT_PUBLIC_API_URL + url;
+  const videoUrl = url;
 
   return (
     <div className={styles.videoContainer}>

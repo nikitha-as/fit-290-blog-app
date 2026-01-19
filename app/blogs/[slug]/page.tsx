@@ -82,10 +82,10 @@ const BlogDetails = async ({
   const blog = (await getBlog(slug)) as BlogType;
   if (!blog) return notFound();
 
-  const bannerImageUrl = `${process.env.NEXT_PUBLIC_API_URL}${blog?.bannerImage?.url}`;
+  const bannerImageUrl = `${blog?.bannerImage?.url}`;
 
   const authorImageUrl = blog?.author?.avatar?.url
-    ? `${process.env.NEXT_PUBLIC_API_URL}${blog?.author?.avatar?.url}`
+    ? `${blog?.author?.avatar?.url}`
     : null;
 
   blog?.blogDetails.forEach((item) => {

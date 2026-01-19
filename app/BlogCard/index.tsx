@@ -12,11 +12,9 @@ const BlogCard = ({
   timeToRead,
   publishedAt,
 }: BlogProps) => {
-  const imageUrl = `${process.env.NEXT_PUBLIC_API_URL}${image?.url}`;
+  const imageUrl = `${image?.url}`;
 
-  const authorImageUrl = author?.avatar?.url
-    ? `${process.env.NEXT_PUBLIC_API_URL}${author?.avatar?.url}`
-    : null;
+  const authorImageUrl = author?.avatar?.url ? `${author?.avatar?.url}` : null;
 
   const isLocal = imageUrl.includes("localhost");
 
