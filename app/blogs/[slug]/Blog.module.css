@@ -66,6 +66,10 @@
 
 .blogNavigationContainer {
   width: 100%;
+  position: sticky;
+  right: 10px;
+  top: 0;
+  height: 100vh;
 }
 
 .blogHeaderContainer {
